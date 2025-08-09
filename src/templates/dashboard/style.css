@@ -1,0 +1,144 @@
+.custom-sidebar {
+    background-color: #339cfa;
+    transition: transform 0.3s ease-in-out;
+}
+
+.custom-navbar {
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1030;
+}
+
+.header-sidebar {
+    padding-top: 20px;
+}
+
+/* Close Button */
+.offcanvas-header .btn-close {
+    filter: invert(1);
+    /* Mengubah warna menjadi putih */
+}
+
+.offcanvas-header .btn-close:hover {
+    filter: invert(1);
+}
+
+/* HP */
+@media (max-width: 991px) {
+    .main-content {
+        margin-top: 20px;
+        padding-bottom: 20px;
+        height: calc(100vh - 75px);
+        overflow-y: auto;
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    .no-transition {
+        transition: none;
+    }
+
+    .custom-sidebar {
+        padding-top: 10px;
+        width: 140%;
+        height: 100vh;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .custom-sidebar .nav-link {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .main-content {
+        margin-top: 30px;
+        padding-bottom: 20px;
+        margin-left: 10%;
+        height: calc(100vh - 75px);
+        overflow-y: auto;
+    }
+}
+
+.custom-sidebar .nav-link {
+    background-color: #212121;
+    margin-bottom: 10px;
+    padding: 10px;
+    color: #f5f5f5;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.custom-sidebar .nav-link:hover {
+    background-color: #4c4c4c;
+}
+
+.custom-sidebar .nav-link span {
+    font-size: 17px;
+}
+
+.custom-sidebar .nav-icon {
+    margin-right: 15px;
+}
+
+.main-content::-webkit-scrollbar {
+    display: none;
+}
+
+.custom-sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Tambahan untuk Submenu */
+.custom-sidebar .submenu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    padding-left: 42px;
+}
+
+.custom-sidebar .submenu.show {
+    transform: translateY(0);
+}
+
+.custom-sidebar .submenu .nav-link {
+    padding-left: 30px;
+    color: #cccccc;
+    font-size: 15px;
+    border-radius: 5px;
+    background-color: #212121;
+    margin-bottom: 8px;
+    padding: 10px;
+    color: #f5f5f5;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.custom-sidebar .submenu .nav-link:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.arrow-icon.rotate {
+    transform: rotate(90deg);
+}
+
+.custom-sidebar .menu-dropdown{
+    margin-bottom: 5px;
+}
+
+.custom-sidebar .list-dropdown-menu{
+    margin-top: 5px;
+}

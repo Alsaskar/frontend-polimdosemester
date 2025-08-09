@@ -1,0 +1,13 @@
+/* #login-page {
+    background-image: url('../../assets/hero-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding-top: 50px;
+} */
+
+body.hero-page {
+    background-image: url('../../assets/hero-bg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+}
