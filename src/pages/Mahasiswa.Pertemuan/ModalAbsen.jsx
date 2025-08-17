@@ -51,60 +51,45 @@ const ShowQrCode = ({ mahasiswaId, pertemuanId, onSuccess }) => {
         fetchData()
     }, [mahasiswaId, pertemuanId]);
 
-    // Cek status absen saat tombol reload ditekan
-    const handleCheckStatus = async () => {
-        try {
-            const res = await axios.get(
-                `${urlApi}/absen/check-absen?mahasiswaId=${mahasiswaId}&pertemuanId=${pertemuanId}`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${localStorage.getItem("token")}`,
-                    },
-                }
-            );
+    useEffect(() => {
+        const checkKehadiran = async () => {
+            try {
+                const res = await axios.get(
+                    `${urlApi}/absen/check-absen?mahasiswaId=${mahasiswaId}&pertemuanId=${pertemuanId}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${localStorage.getItem("token")}`,
+                        },
+                    }
+                );
 
-            if (res.data.status === "hadir") {
-                setAbsenSukses(true);
-                onSuccess && onSuccess();
-            } else {
-                alert("❌ Belum absen. Coba lagi nanti.");
+                if (res.data.status === "hadir") {
+                    setAbsenSukses(true);
+                    onSuccess && onSuccess();
+                } else {
+                    setAbsenSukses(false)
+                }
+            } catch (err) {
+                console.log(err)
             }
-        } catch (err) {
-            alert("Gagal cek status absen.");
         }
-    };
+
+        checkKehadiran()
+    }, [])
 
     if (absenSukses) {
         return (
             <div className="text-center mt-3">
                 <h4 className="text-success">✅ Sudah Absen</h4>
-                <p className="text-muted">Terima kasih, Anda telah melakukan absen.</p>
+                <p className="text-muted">Anda sudah melakukan absen.</p>
             </div>
         );
     }
 
     return (
         <div style={{ textAlign: "center" }}>
-            {qrUrl ? (
-                <>
-                    <QRCodeCanvas value={qrUrl} size={200} />
-
-                    <p className="mt-2">Tunjukkan QR ini ke dosen untuk di-scan</p>
-                    <p className="text-muted">
-                        Setelah dosen scan QR, klik tombol di bawah untuk cek status absen.
-                    </p>
-                    <div className="d-flex flex-column gap-2 align-items-center">
-                        <Button variant="primary" size="sm" onClick={handleCheckStatus}>
-                            🔄 Reload Status Absen
-                        </Button>
-                        <Button variant="warning" size="sm" onClick={_generateQrCode}>
-                            🔁 Generate Ulang QR Code
-                        </Button>
-                    </div>
-                </>
-            ) : (
-                <p>Memuat QR...</p>
-            )}
+            <h5>Anda belum melakukan absen</h5>
+            <div>Silahkan bertemu dengan dosen untuk melakukan absen</div>
         </div>
     );
 };
@@ -117,10 +102,6 @@ const ModalAbsen = ({ data, dataUser, show, handleClose = () => { }, onSuccess =
                     <Modal.Title>Absen Pertemuan Ke {data?.pertemuan_ke}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <h6 align="center" className="mb-4">
-                        Silahkan scan QR Code dibawah ini untuk melakukan Absen
-                    </h6>
-
                     <ShowQrCode
                         mahasiswaId={dataUser.id}
                         pertemuanId={data?.id}

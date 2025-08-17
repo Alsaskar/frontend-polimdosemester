@@ -8,6 +8,7 @@ import { urlApi } from "../../config";
 import SidebarDosen from "../../templates/dashboard/SidebarDosen";
 import { Link, useParams } from "react-router-dom";
 import { formatTanggal } from "../../utils/utilHook"
+import ModalAbsen from "./ModalAbsen";
 
 const Layout = () => {
     const { pertemuanId } = useParams()
@@ -20,6 +21,11 @@ const Layout = () => {
 
     const [listMahasiswa, setListMahasiswa] = useState([])
     const [dataPertemuan, setDataPertemuan] = useState(null)
+    const [selectedData, setSelectedData] = useState(null)
+
+    const [showModalAbsen, setShowModalAbsen] = useState(false)
+    const _handleShowModalAbsen = () => setShowModalAbsen(true)
+    const _handleCloseModalAbsen = () => setShowModalAbsen(false)
 
     const getStatusKehadiran = (absensi) => {
         if (!absensi || absensi.length === 0) return 'Belum Absen';
@@ -46,19 +52,17 @@ const Layout = () => {
     }
 
     const _fetchDataMatkul = async () => {
-        const res = await axios.get(`${urlApi}/pertemuan/kehadiran/${pertemuanId}`, {
+        const res = await axios.get(`${urlApi}/pertemuan/kehadiran/${pertemuanId}?dosenId=${user?.user.id}`, {
             headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         })
 
         setListMahasiswa(res.data.result)
         setDataPertemuan(res.data.pertemuan)
-
-        console.log(res.data.result)
     }
 
     useEffect(() => {
         _fetchDataMatkul()
-    }, [pertemuanId])
+    }, [pertemuanId, user])
 
     useEffect(() => {
         if (!user && !loading) {
@@ -78,6 +82,14 @@ const Layout = () => {
     return (
         <>
             <Header showSidebar={handleShow} namaUser={user.user.fullname} />
+
+            <ModalAbsen
+                show={showModalAbsen}
+                data={dataPertemuan}
+                mahasiswaId={selectedData?.mahasiswaId}
+                handleClose={_handleCloseModalAbsen}
+                onSuccess={_fetchDataMatkul}
+            />
 
             <Container fluid>
                 <Row>
@@ -122,7 +134,21 @@ const Layout = () => {
                                                 <td>{index + 1}</td>
                                                 <td>{data.namaMahasiswa}</td>
                                                 <td>{data.nim}</td>
-                                                <td style={getStatusStyle(data.absensi)}>{getStatusKehadiran(data.absensi)}</td>
+                                                <td style={getStatusStyle(data.absensi)}>
+                                                    {getStatusKehadiran(data.absensi)}
+
+                                                    {getStatusKehadiran(data.absensi) !== 'hadir' && (
+                                                        <>
+                                                            .&nbsp;
+                                                            <Link onClick={() => {
+                                                                setSelectedData(data)
+                                                                _handleShowModalAbsen()
+                                                            }} style={{textDecoration: 'none'}}>
+                                                                Munculkan QR Code
+                                                            </Link>
+                                                        </>
+                                                    )}
+                                                </td>
                                                 <td>
                                                     {data.statusAbsen === null && (
                                                         <Link onClick={() => {

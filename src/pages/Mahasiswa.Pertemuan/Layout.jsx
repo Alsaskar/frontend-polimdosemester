@@ -110,12 +110,12 @@ const Layout = () => {
                             <div>Silahkan melakukan Absensi pada setiap pertemuan untuk Matkul <b>{dataMatkul?.namaMatkul}</b></div><hr />
 
                             <div className="row">
-                                <div className="col-md-2">
+                                <div className="col-md-2 col-4">
                                     <Link to="/mahasiswa/semester-antara" className="btn btn-danger w-100 mb-2">
                                         Kembali
                                     </Link>
                                 </div>
-                                <div className="col-md-3">
+                                <div className="col-md-3 col-4">
                                     <Button onClick={() => {
                                         _handleShowModalTopik()
                                     }} className="btn btn-primary w-100 mb-2">
@@ -146,7 +146,7 @@ const Layout = () => {
                                                             _handleShowModalAbsen()
                                                         }} style={{ textDecoration: 'none' }}
                                                     >
-                                                        Absen
+                                                        Cek Absensi
                                                     </Link>
                                                 </td>
                                             </tr>
